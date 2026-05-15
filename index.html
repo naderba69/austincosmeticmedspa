@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Cosmetic Medspa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: { 50: '#faf8f6', 100: '#f5f0ea', 200: '#ece3d8', 300: '#e0d1c0' },
+            charcoal: { 800: '#2a2a3a', 900: '#1a1a2e' },
+            gold: { 400: '#c9a96e', 500: '#b8935a' },
+            cream: '#fdfbf9',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth reveal animation on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Subtle gradient on hero image placeholder */
+    .hero-image-placeholder {
+      background: linear-gradient(135deg, #e0d1c0 0%, #f5f0ea 50%, #ece3d8 100%);
+    }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-charcoal-800 antialiased">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-beige-200/60">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-charcoal-900 flex items-center justify-center group-hover:bg-gold-400 transition-colors duration-300">
+            <span class="text-white font-serif text-lg font-bold">A</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-xl font-bold tracking-wide text-charcoal-900 leading-none">AUSTIN</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-charcoal-800/60 font-medium">Cosmetic Medspa</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-10">
+          <a href="#services" class="text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors tracking-wide">Services</a>
+          <a href="#testimonials" class="text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors tracking-wide">Testimonials</a>
+          <a href="#about" class="text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors tracking-wide">About</a>
+          <a href="#contact" class="text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors tracking-wide">Contact</a>
+        </div>
+
+        <!-- CTA + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="#booking" class="hidden sm:inline-flex items-center px-6 py-2.5 bg-charcoal-900 text-white text-sm font-medium rounded-full hover:bg-gold-500 transition-all duration-300 hover:shadow-lg hover:shadow-gold-400/20 tracking-wide">
+            Book Now
+          </a>
+          <button id="menuToggle" class="md:hidden p-2 rounded-lg hover:bg-beige-100 transition-colors" aria-label="Toggle menu">
+            <svg class="w-6 h-6 text-charcoal-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-beige-200/60">
+      <div class="px-6 py-6 space-y-4">
+        <a href="#services" class="block text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors py-2">Services</a>
+        <a href="#testimonials" class="block text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors py-2">Testimonials</a>
+        <a href="#about" class="block text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors py-2">About</a>
+        <a href="#contact" class="block text-sm font-medium text-charcoal-800/70 hover:text-charcoal-900 transition-colors py-2">Contact</a>
+        <a href="#booking" class="block text-center px-6 py-3 bg-charcoal-900 text-white text-sm font-medium rounded-full hover:bg-gold-500 transition-colors mt-2">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Decorative background element -->
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-beige-50 -z-10 hidden lg:block"></div>
+    <div class="absolute top-20 right-20 w-72 h-72 bg-beige-200/40 rounded-full blur-3xl -z-10 hidden lg:block"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center min-h-[calc(100vh-5rem)] py-16 lg:py-0">
+
+        <!-- Hero Text -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-beige-100 rounded-full mb-8">
+            <span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal-800/60">Now Accepting New Clients</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-charcoal-900 leading-[1.1] mb-6">
+            Redefine Your
+            <span class="italic font-normal text-gold-500"> Natural </span>
+            Beauty
+          </h1>
+
+          <p class="text-lg sm:text-xl text-charcoal-800/60 leading-relaxed max-w-lg mb-10 font-light">
+            Experience bespoke aesthetic treatments in Austin's most luxurious medical spa. Where science meets artistry, and every result looks effortlessly you.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#booking" class="inline-flex items-center justify-center px-8 py-4 bg-charcoal-900 text-white text-sm font-semibold rounded-full hover:bg-gold-500 transition-all duration-300 hover:shadow-xl hover:shadow-gold-400/25 tracking-wide">
+              Schedule Consultation
+              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center px-8 py-4 border border-charcoal-800/20 text-charcoal-800 text-sm font-semibold rounded-full hover:border-gold-400 hover:text-gold-500 transition-all duration-300">
+              Explore Services
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="flex items-center gap-8 mt-14 pt-8 border-t border-beige-200/80">
+            <div>
+              <p class="font-serif text-3xl font-bold text-charcoal-900">15+</p>
+              <p class="text-xs text-charcoal-800/50 uppercase tracking-wider mt-1">Years Experience</p>
+            </div>
+            <div class="w-px h-12 bg-beige-200"></div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-charcoal-900">10k+</p>
+              <p class="text-xs text-charcoal-800/50 uppercase tracking-wider mt-1">Happy Clients</p>
+            </div>
+            <div class="w-px h-12 bg-beige-200"></div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-charcoal-900">4.9</p>
+              <p class="text-xs text-charcoal-800/50 uppercase tracking-wider mt-1 flex items-center gap-1">
+                ★ Rating
+              </p>
+            </div>
+          </div>        </div>
+
+        <!-- Hero Image Placeholder -->
+        <div class="relative reveal hidden lg:flex items-center justify-center">
+          <div class="relative w-full max-w-md">
+            <!-- Main image area -->
+            <div class="hero-image-placeholder aspect-[3/4] rounded-2xl shadow-2xl shadow-beige-300/50 overflow-hidden relative">
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
+                <div class="w-24 h-24 rounded-full bg-white/60 backdrop-blur flex items-center justify-center mb-6">
+                  <svg class="w-10 h-10 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+                  </svg>
+                </div>
+                <p class="font-serif text-2xl text-charcoal-800/70 italic">Elegant lifestyle<br />photography</p>
+                <p class="text-sm text-charcoal-800/40 mt-2">Replace with hero image</p>
+              </div>
+            </div>
+
+            <!-- Floating accent card -->
+            <div class="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl shadow-beige-300/30 p-5 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-beige-100 flex items-center justify-center">
+                <svg class="w-5 h-5 text-gold-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-charcoal-900">Board Certified</p>
+                <p class="text-xs text-charcoal-800/50">Expert Practitioners</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 lg:mb-20 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-500">What We Offer</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal-900 mt-4 leading-tight">
+          Signature <span class="italic font-normal text-gold-500">Services</span>
+        </h2>
+        <p class="text-charcoal-800/50 mt-6 leading-relaxed font-light">
+          Each treatment is tailored to your unique facial anatomy, aesthetic goals, and lifestyle. Precision. Artistry. Natural results.
+        </p>      </div>
+
+      <!-- Services Grid -->
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Service Card 1: Botox -->
+        <div class="group relative bg-beige-50 rounded-2xl p-8 lg:p-10 hover:bg-charcoal-900 transition-all duration-500 cursor-pointer reveal overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-beige-200/50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-gold-400/10 transition-colors duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-xl bg-white group-hover:bg-gold-400/20 flex items-center justify-center mb-6 transition-colors duration-500 shadow-sm">
+              <svg class="w-7 h-7 text-charcoal-800 group-hover:text-gold-500 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors duration-500">Botox & Neuromodulators</h3>
+            <p class="text-charcoal-800/50 group-hover:text-white/60 leading-relaxed mb-6 transition-colors duration-500 font-light">
+              Smooth fine lines and wrinkles with expertly placed injections. Results appear in days, not weeks — always natural, never frozen.
+            </p>
+            <div class="flex items-center gap-2 text-sm font-semibold text-gold-500 group-hover:text-gold-400 transition-colors duration-500">
+              Learn More
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Card 2: Dermal Fillers -->
+        <div class="group relative bg-beige-50 rounded-2xl p-8 lg:p-10 hover:bg-charcoal-900 transition-all duration-500 cursor-pointer reveal overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-beige-200/50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-gold-400/10 transition-colors duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-xl bg-white group-hover:bg-gold-400/20 flex items-center justify-center mb-6 transition-colors duration-500 shadow-sm">
+              <svg class="w-7 h-7 text-charcoal-800 group-hover:text-gold-500 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors duration-500">Dermal Fillers</h3>
+            <p class="text-charcoal-800/50 group-hover:text-white/60 leading-relaxed mb-6 transition-colors duration-500 font-light">
+              Restore volume, define contours, and enhance your best features with premium hyaluronic acid fillers for a refreshed, youthful appearance.
+            </p>
+            <div class="flex items-center gap-2 text-sm font-semibold text-gold-500 group-hover:text-gold-400 transition-colors duration-500">
+              Learn More
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Card 3: Advanced Skincare -->
+        <div class="group relative bg-beige-50 rounded-2xl p-8 lg:p-10 hover:bg-charcoal-900 transition-all duration-500 cursor-pointer reveal overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-beige-200/50 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:bg-gold-400/10 transition-colors duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-xl bg-white group-hover:bg-gold-400/20 flex items-center justify-center mb-6 transition-colors duration-500 shadow-sm">              <svg class="w-7 h-7 text-charcoal-800 group-hover:text-gold-500 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900 group-hover:text-white mb-3 transition-colors duration-500">Advanced Skincare</h3>
+            <p class="text-charcoal-800/50 group-hover:text-white/60 leading-relaxed mb-6 transition-colors duration-500 font-light">
+              Medical-grade facials, chemical peels, and laser treatments designed to reveal radiant, glass-like skin from the inside out.
+            </p>
+            <div class="flex items-center gap-2 text-sm font-semibold text-gold-500 group-hover:text-gold-400 transition-colors duration-500">
+              Learn More
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-beige-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 lg:mb-20 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-500">Client Stories</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal-900 mt-4 leading-tight">
+          Trusted by <span class="italic font-normal text-gold-500">Thousands</span>
+        </h2>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-sm shadow-beige-200/50 reveal">
+          <div class="flex gap-1 mb-5">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-charcoal-800/70 leading-relaxed mb-6 font-light italic">
+            "I've been to several medspas in Austin, but nothing compares to the level of care and expertise here. My results are subtle, natural, and absolutely stunning."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-beige-200 flex items-center justify-center">
+              <span class="text-sm font-semibold text-charcoal-800/60">SR</span>
+            </div>            <div>
+              <p class="text-sm font-semibold text-charcoal-900">Sarah R.</p>
+              <p class="text-xs text-charcoal-800/40">Botox & Fillers Client</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-sm shadow-beige-200/50 reveal">
+          <div class="flex gap-1 mb-5">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-charcoal-800/70 leading-relaxed mb-6 font-light italic">
+            "The skincare consultation changed my entire routine. After just three sessions, my skin has never looked better. The team truly understands aesthetics."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-beige-200 flex items-center justify-center">
+              <span class="text-sm font-semibold text-charcoal-800/60">JM</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-charcoal-900">Jessica M.</p>
+              <p class="text-xs text-charcoal-800/40">Skincare Client</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-white rounded-2xl p-8 lg:p-10 shadow-sm shadow-beige-200/50 reveal">
+          <div class="flex gap-1 mb-5">
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="text-charcoal-800/70 leading-relaxed mb-6 font-light italic">
+            "From the moment you walk in, it feels like a five-star experience. Professional, private, and the results speak for themselves. I'm a client for life."
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-beige-200 flex items-center justify-center">
+              <span class="text-sm font-semibold text-charcoal-800/60">AT</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-charcoal-900">Amanda T.</p>
+              <p class="text-xs text-charcoal-800/40">VIP Member</p>
+            </div>          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== BOOKING FORM ==================== -->
+  <section id="booking" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+        <!-- Form Side -->
+        <div class="reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold-500">Get Started</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal-900 mt-4 leading-tight">
+            Book Your <span class="italic font-normal text-gold-500">Consultation</span>
+          </h2>
+          <p class="text-charcoal-800/50 mt-6 leading-relaxed font-light max-w-md">
+            Schedule a complimentary consultation with our expert providers. We'll create a personalized treatment plan tailored to your goals.
+          </p>
+
+          <form class="mt-10 space-y-5" onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">First Name</label>
+                <input type="text" required placeholder="Jane" class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 placeholder-charcoal-800/30 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">Last Name</label>
+                <input type="text" required placeholder="Doe" class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 placeholder-charcoal-800/30 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">Email Address</label>
+              <input type="email" required placeholder="jane@example.com" class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 placeholder-charcoal-800/30 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">Phone Number</label>
+              <input type="tel" required placeholder="(512) 555-0123" class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 placeholder-charcoal-800/30 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">Service of Interest</label>
+              <select required class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml;utf8,<svg fill="%23999" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.25rem;">
+                <option value="" disabled selected>Select a service</option>
+                <option value="botox">Botox & Neuromodulators</option>
+                <option value="fillers">Dermal Fillers</option>                <option value="skincare">Advanced Skincare</option>
+                <option value="consultation">General Consultation</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal-800/50 mb-2">Preferred Date</label>
+              <input type="date" required class="w-full px-5 py-3.5 bg-beige-50 border border-beige-200 rounded-xl text-sm text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-400/50 focus:border-gold-400 transition-all" />
+            </div>
+
+            <button type="submit" class="w-full py-4 bg-charcoal-900 text-white text-sm font-semibold rounded-xl hover:bg-gold-500 transition-all duration-300 hover:shadow-lg hover:shadow-gold-400/25 tracking-wide mt-2">
+              Request Appointment
+            </button>
+
+            <p class="text-center text-xs text-charcoal-800/30">
+              By submitting, you agree to our privacy policy. We'll confirm your appointment within 24 hours.
+            </p>
+          </form>
+        </div>
+
+        <!-- Visual Side -->
+        <div class="hidden lg:block reveal">
+          <div class="relative">
+            <div class="bg-beige-100 rounded-2xl aspect-[4/5] flex items-center justify-center overflow-hidden">
+              <div class="text-center p-8">
+                <div class="w-20 h-20 rounded-full bg-white/60 backdrop-blur flex items-center justify-center mx-auto mb-6">
+                  <svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                  </svg>
+                </div>
+                <p class="font-serif text-2xl text-charcoal-800/70 italic">Clinic interior<br />photography</p>
+                <p class="text-sm text-charcoal-800/40 mt-2">Replace with lifestyle image</p>
+              </div>
+            </div>
+
+            <!-- Floating accent -->
+            <div class="absolute -bottom-8 -right-8 bg-charcoal-900 rounded-xl p-6 shadow-xl max-w-xs">
+              <div class="flex items-center gap-3 mb-3">
+                <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span class="text-white text-sm font-semibold">Complimentary</span>
+              </div>
+              <p class="text-white/60 text-sm leading-relaxed">All consultations are free and include a full facial analysis and custom treatment roadmap.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="contact" class="bg-charcoal-900 text-white py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-12 mb-16">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+              <span class="text-white font-serif text-lg font-bold">A</span>
+            </div>
+            <div>
+              <span class="font-serif text-xl font-bold tracking-wide">AUSTIN</span>
+              <span class="text-[10px] uppercase tracking-[0.25em] text-white/40 block">Cosmetic Medspa</span>
+            </div>
+          </div>
+          <p class="text-white/40 leading-relaxed max-w-sm font-light">
+            Austin's premier destination for non-surgical aesthetic treatments. Board-certified providers, luxury experience, natural results.
+          </p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold-400 flex items-center justify-center transition-colors duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold-400 flex items-center justify-center transition-colors duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold-400 flex items-center justify-center transition-colors duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-white/60 mb-5">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#services" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Services</a></li>
+            <li><a href="#testimonials" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Testimonials</a></li>
+            <li><a href="#booking" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Book Consultation</a></li>
+            <li><a href="#" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Gift Cards</a></li>
+            <li><a href="#" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Membership</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-sm font-semibold uppercase tracking-wider text-white/60 mb-5">Contact</h4>
+          <ul class="space-y-3">            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-gold-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              <span class="text-white/40 text-sm">1234 West 6th Street<br />Austin, TX 78703</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              <a href="tel:+15125551234" class="text-white/40 hover:text-gold-400 transition-colors text-sm">(512) 555-1234</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              <a href="mailto:hello@austincosmetic.com" class="text-white/40 hover:text-gold-400 transition-colors text-sm">hello@austincosmetic.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/30 text-xs">© 2024 Austin Cosmetic Medspa. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/30 hover:text-white/60 text-xs transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+                </html>
